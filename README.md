@@ -11,6 +11,12 @@
 
 [接入指南](docs/integration.md)
 
+### 检查事件里有什么信息
+
+在本地观察台触发一个错误并查看事件 JSON。打开一个脱敏用例，区分用于定位的 URL 路径与应去掉的查询数据。
+
+运行 `npm run check`，确认 error 和 trace 的现有脱敏测试通过。 [查看相关代码或说明](tests/trace-privacy.test.js)
+
 ## 开箱即用
 
 需要 Node.js 22.14+ 或 24 LTS，npm 10+。
