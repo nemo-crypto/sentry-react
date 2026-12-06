@@ -9,6 +9,17 @@ export const eventStore = {
     events = [item, ...events.filter(previous => previous.id !== item.id)].slice(0, 20)
     publish()
   },
-  update(id, status) { events = events.map(item => item.id === id ? { ...item, status } : item); publish() },
-  clear() { events = []; publish() }
+  update(id, status) {
+    const index = events.findIndex(item => item.id === id)
+    if (index === -1 || events[index].status === status) return
+    const next = events.slice()
+    next[index] = { ...events[index], status }
+    events = next
+    publish()
+  },
+  clear() {
+    if (events.length === 0) return
+    events = []
+    publish()
+  }
 }
